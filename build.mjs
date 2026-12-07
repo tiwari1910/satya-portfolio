@@ -135,6 +135,8 @@ const writingRow = (w) => `
     <time class="entry-date" datetime="${esc(w.date)}">${fmtDay(w.date)}</time>
     <div class="entry-body">
       <a class="entry-title" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)}</a>
+      ${w.type === 'video' ? `<p class="entry-org">Video by ${esc(w.author)} · watched and noted</p>
+      <p class="entry-summary">${esc(w.summary)}</p>` : ''}
       <p class="entry-meta"><span class="chip">${esc(w.where)}</span>${hashtags(w.tags)}</p>
     </div>
   </li>`;
@@ -295,7 +297,7 @@ pages.push({
     const years = [...new Set(writing.map((w) => year(w.date)))];
     return `
 <h1 class="page-title">Writing <span class="count">(${writing.length})</span></h1>
-<p class="page-lede">Notes on system design, databases and AI engineering, from <a href="${esc(profile.contact.blog)}" target="_blank" rel="noopener">my blog</a> and <a href="${esc(profile.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<p class="page-lede">Notes on system design, databases and AI engineering, from <a href="${esc(profile.contact.blog)}" target="_blank" rel="noopener">my blog</a> and <a href="${esc(profile.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>, plus videos I've learned from.</p>
 ${years
   .map((y) => {
     const items = writing.filter((w) => year(w.date) === y);

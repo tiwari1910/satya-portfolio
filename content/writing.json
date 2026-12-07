@@ -1,5 +1,19 @@
 [
   {
+    "title": "Deep Dive into LLMs like ChatGPT",
+    "summary": "Andrej Karpathy's 3.5-hour walkthrough of how ChatGPT-style models are built: pretraining on internet text, tokenization and transformer internals, post-training on conversations, hallucinations and tool use, and reinforcement learning from DeepSeek-R1 to RLHF.",
+    "where": "YouTube",
+    "type": "video",
+    "author": "Andrej Karpathy",
+    "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+    "date": "2026-12-07",
+    "tags": [
+      "llm",
+      "ai-engineering",
+      "learning"
+    ]
+  },
+  {
     "title": "Smart Claude Code model routing with code-graph risk scoring",
     "summary": "How Claude Code Router v2 reads the code a prompt touches, scores its risk and picks the right model, with honest limitations.",
     "where": "Hashnode",
