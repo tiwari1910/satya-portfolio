@@ -308,18 +308,18 @@ nav a { white-space: nowrap; }
 .inner .filters button { background: var(--card); padding: 10px 16px; }
 .inner .filters button[aria-pressed="true"] { background: var(--heading); border-color: var(--heading); color: var(--bg); }
 
-.inner .entries { display: grid; gap: 14px; }
-.inner .entry { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 26px; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; }
-.inner .entry:last-child { border-bottom: 1px solid var(--line); }
-.inner .entry-date { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
-.inner h3.entry-title { font: 600 20px/1.3 var(--sans); }
-.inner a.entry-title { color: var(--heading); font-size: 18px; }
-.inner a.entry-title:hover { color: var(--accent); text-decoration: none; }
-.inner .entry-summary { color: var(--muted); }
-.inner .hash { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: 12px; }
-.inner .chip { background: var(--heading); color: var(--bg); padding: 3px 10px; }
-.inner .entry-links a { text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--heading); background: var(--bg); }
-.inner .entry-links a:hover { border-color: var(--amber); }
+:is(.inner, .trenches) .entries { display: grid; gap: 14px; }
+:is(.inner, .trenches) .entry { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 26px; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; }
+:is(.inner, .trenches) .entry:last-child { border-bottom: 1px solid var(--line); }
+:is(.inner, .trenches) .entry-date { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+:is(.inner, .trenches) h3.entry-title { font: 600 20px/1.3 var(--sans); }
+:is(.inner, .trenches) a.entry-title { color: var(--heading); font-size: 18px; }
+:is(.inner, .trenches) a.entry-title:hover { color: var(--accent); text-decoration: none; }
+:is(.inner, .trenches) .entry-summary { color: var(--muted); }
+:is(.inner, .trenches) .hash { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: 12px; }
+:is(.inner, .trenches) .chip { background: var(--heading); color: var(--bg); padding: 3px 10px; }
+:is(.inner, .trenches) .entry-links a { text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--heading); background: var(--bg); }
+:is(.inner, .trenches) .entry-links a:hover { border-color: var(--amber); }
 .inner details summary { color: var(--heading); }
 
 .inner .timeline { border-left: 0; display: grid; gap: 16px; }
@@ -339,7 +339,7 @@ nav a { white-space: nowrap; }
   .theme-toggle { margin-left: auto; }
 }
 @media (max-width: 640px) {
-  .inner .entry { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 4px; }
+  :is(.inner, .trenches) .entry { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 4px; }
   .inner .timeline > li { padding: 20px; }
 }
 
@@ -370,7 +370,7 @@ body { min-height: 100vh; }
 .site-footer .footer-inner { margin: 0 auto; width: calc(100% - 2 * var(--gutter)); max-width: calc(1160px - 2 * var(--gutter)); padding: 20px var(--pad); }
 .home section { margin-top: var(--section); }
 .home section.hero { margin-top: 0; }
-.card, .tab-panel, .inner .entry, .inner .timeline > li { padding: var(--pad); }
+.card, .tab-panel, :is(.inner, .trenches) .entry, .inner .timeline > li { padding: var(--pad); }
 .stats div { padding: 18px; }
 .hero h1 { margin-top: 16px; }
 
@@ -403,3 +403,7 @@ body { min-height: 100vh; }
   .tab-labels label { padding: 8px 14px; font-size: 14px; }
   .mail-pill { padding: 16px 22px; max-width: 100%; overflow-wrap: anywhere; }
 }
+.more a { display: inline-block; text-decoration: none; color: var(--heading); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 500; font-size: 14px; }
+.more a:hover { border-color: var(--amber); color: var(--heading); }
+.home .more { margin-top: 20px; }
+@media (max-width: 860px) { .stage { height: 230px; } .avatar { max-width: none; } }
