@@ -24,7 +24,7 @@
       "label": "concurrent users supported"
     },
     {
-      "value": "2,000+",
+      "value": "2,600+",
       "label": "open-source tool downloads"
     }
   ],
@@ -126,7 +126,7 @@
   "achievements": [
     "Led and mentored engineering teams of up to 15 developers, running code reviews and setting engineering standards for scalability and production stability.",
     "Key architect of Shopdotapp, which raised venture capital funding after a smooth technical launch.",
-    "Created Claude Code Router, an open-source tool with 2,000+ downloads on PyPI plus an npm package.",
+    "Created Claude Code Router, an open-source tool with 2,600+ downloads on PyPI plus an npm package.",
     "Delivered cross-border SaaS platforms for clients in India, the UK, the Middle East, Africa and Indonesia."
   ],
   "education": [
@@ -141,7 +141,7 @@
   "bio": [
     "I'm a senior software engineer with 9+ years of building backend-heavy, high-scale systems, and these days I design and build AI systems that work in production, not just in demos. At [Spark Eighteen](experience/#spark-eighteen) I build agentic AI and LLM features for enterprise clients, including an AI-powered WhatsApp chatbot for a [VC deal-sourcing CRM](projects/#vc-crm) and the backend of a multi-tenant [pharma compliance platform](projects/#pharma-saas).",
     "Before that I was a Technical Lead at Ziqonfox Technologies, leading a team of 15+ engineers on a [B2B e-commerce engine](projects/#shopdotapp) that went on to raise venture funding, and a [fantasy sports platform](projects/#leagueswype) that served 10,000+ concurrent users with zero downtime.",
-    "On the side, I build [Claude Code Router](projects/#claude-code-router), an open-source tool that sends each coding task to the cheapest Claude model that can handle it. It has 2,000+ downloads on PyPI, an npm package, and an estimated 78% cost saving in my own use.",
+    "On the side, I build [Claude Code Router](projects/#claude-code-router), an open-source tool that sends each coding task to the cheapest Claude model that can handle it. It has 2,600+ downloads on PyPI, an npm package, and an estimated 78% cost saving in my own use.",
     "I write about system design, databases and AI engineering on [my blog](https://devlore.hashnode.dev/) and [LinkedIn](https://www.linkedin.com/in/satya-prakash-be/). My work spans e-commerce, healthcare, logistics, recruitment and workflow automation, for clients in India, the UK, the Middle East, Africa and Indonesia."
   ]
 }

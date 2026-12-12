@@ -53,7 +53,8 @@ const nav = [
 ];
 
 // ---------- layout ----------
-function page({ path, title, description, body }) {
+function page({ path, title, description, body, wide }) {
+  const colCls = wide ? 'col wide' : 'col';
   const depth = path.split('/').filter(Boolean).length;
   const base = depth ? '../'.repeat(depth) : '';
   const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
@@ -89,27 +90,27 @@ function page({ path, title, description, body }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${base}styles.css">
-<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 ${jsonLd}
 </head>
-<body>
+<body${wide ? ' class="home"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="col header-inner">
-    <a class="brand" href="${base || './'}">${esc(profile.name)}</a>
+  <div class="${colCls} header-inner">
+    <a class="brand" href="${base || './'}"><span class="brand-mark" aria-hidden="true">{ }</span>${esc(profile.name)}</a>
     <nav aria-label="Main">
       <ul>${nav
-        .map(([p, label]) => `<li><a href="${base}${p || './'}"${p === path ? ' aria-current="page"' : ''}>${label}</a></li>`)
+        .map(([p, label], i) => `<li><a href="${base}${p || './'}"${p === path ? ' aria-current="page"' : ''}><span class="nav-num">0${i + 1}</span>${label}</a></li>`)
         .join('')}</ul>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="i-sun">${icons.sun}</span><span class="i-moon">${icons.moon}</span></button>
   </div>
 </header>
-<main id="main" class="col">
+<main id="main" class="${colCls}">
 ${body(base)}
 </main>
 <footer class="site-footer">
-  <div class="col footer-inner">
+  <div class="${colCls} footer-inner">
     <p class="footer-links">
       <a href="mailto:${esc(profile.contact.email)}">Email</a>
       <a href="${esc(profile.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
@@ -163,56 +164,101 @@ const projectRow = (p) => `
 // ---------- pages ----------
 const pages = [];
 
+const ccr = projects.find((p) => p.slug === 'claude-code-router');
+const work = [...personal.filter((p) => p.featured), ...professional.filter((p) => p.featured)];
+const [now, ...before] = experience;
+
 pages.push({
   path: '',
+  wide: true,
   body: (base) => `
-<section class="intro">
-  <div class="intro-row">
-    <div class="intro-text">
-      <h1>${esc(profile.greeting)}</h1>
-      <p class="motto">${esc(profile.motto)}</p>
-      ${profile.bio.slice(0, 1).map((p) => `<p>${inline(p, base)}</p>`).join('')}
-    </div>
-    <figure class="portrait">
-      <video autoplay muted loop playsinline preload="metadata" poster="${base}waving-poster.jpg" width="480" height="692" aria-label="${esc(profile.name)} waving hello">
-        <source src="${base}waving.webm" type="video/webm">
-        <source src="${base}waving.mp4" type="video/mp4">
-      </video>
-    </figure>
+<section class="hero">
+  <div class="hero-text">
+    <h1>${esc(profile.name)}<br><span class="g">agentic AI, LLM systems,</span><br><span class="g">and the backend that runs them.</span></h1>
+    <p class="hero-sub">9+ years building high-scale backends. Now designing AI systems that hold up in production. Always shipping.</p>
   </div>
-  ${profile.bio.slice(1).map((p) => `<p>${inline(p, base)}</p>`).join('\n  ')}
-  <ul class="facts">${profile.stats.map((s) => `<li><strong>${esc(s.value)}</strong> ${esc(s.label)}</li>`).join('')}</ul>
+  ${ccr ? `<a class="hero-badge" href="${base}projects/#claude-code-router"><b>Open source</b><span class="g">${esc(profile.stats.find((s) => /download/i.test(s.label))?.value || '')} PyPI downloads</span><span class="badge-note">Claude Code Router, about 78% lower model cost</span></a>` : ''}
+  <div class="stage" aria-hidden="true"><div class="stack">
+    <div class="layer l1">BACKEND</div>
+    <div class="layer l2">LLM</div>
+    <div class="layer l3"></div>
+  </div></div>
+  <ul class="areas">${profile.skills.filter((s) => /AI|Backend|Architecture|Cloud/.test(s.area)).map((s) => `<li><a href="#expertise">${esc(s.area)}</a></li>`).join('')}</ul>
+  <dl class="meta">
+    <div><dt>Role</dt><dd>${esc(now.role)}</dd></div>
+    <div><dt>Based in</dt><dd>${esc(profile.location)}</dd></div>
+    <div><dt>Time zone</dt><dd>IST · UTC+5:30</dd></div>
+  </dl>
 </section>
 
-<section>
-  <h2 class="section-title">Selected work</h2>
-  <ul class="list">${[...personal, ...professional.filter((p) => p.featured)]
+<section class="about" id="about">
+  <figure class="avatar"><img src="${base}avatar.jpg" alt="${esc(profile.name)}" width="460" height="460"></figure>
+  <div>
+    <h2 class="big">I don't just call an LLM.<br><span class="g">I build what keeps it reliable.</span></h2>
+    ${profile.bio.map((p) => `<p class="lead">${inline(p, base)}</p>`).join('\n    ')}
+    <dl class="stats">${profile.stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>
+  </div>
+</section>
+
+<section class="expertise" id="expertise">
+  <p class="kicker">Expertise</p>
+  <h2 class="big">What I work with<span class="g">, by discipline.</span></h2>
+  <div class="tabs">
+    ${profile.skills.map((s, i) => `<input type="radio" name="skill" id="sk${i}"${i === 0 ? ' checked' : ''}>`).join('')}
+    <div class="tab-labels">${profile.skills.map((s, i) => `<label for="sk${i}">${esc(s.area)}</label>`).join('')}</div>
+    ${profile.skills.map((s, i) => `<div class="tab-panel p${i}">${s.items.map((it) => `<span class="pill">${esc(it)}</span>`).join('')}</div>`).join('')}
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <p class="kicker">Experience</p>
+  <div class="exp-grid">
+    <article class="card">
+      <p class="tag">Now</p>
+      <h3>${esc(now.role)}</h3>
+      <p class="org">${esc(now.company)} · ${esc(now.start)} – ${esc(now.end)}</p>
+      <ul>${now.highlights.slice(0, 3).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    </article>
+    <article class="card">
+      <p class="tag">Before</p>
+      ${before.slice(0, 3).map((e) => `<h3>${esc(e.role)}</h3><p class="org">${esc(e.company)} · ${esc(e.start)} – ${esc(e.end)}</p>`).join('')}
+      <p class="more"><a href="${base}experience/">Full experience →</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <p class="kicker">Selected work</p>
+  <div class="work-grid">${work
     .map(
       (p) => `
-    <li class="list-item">
-      <a href="${base}projects/#${esc(p.slug)}">${esc(p.title)}</a>
-      <span class="list-note">${esc(p.summary)}</span>
-    </li>`
+    <a class="card work-card" href="${base}projects/#${esc(p.slug)}">
+      <p class="tag">${p.category === 'personal' ? 'Open source' : 'Client'}</p>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      <p class="impact">${esc(p.impact)}</p>
+      <p class="pills">${p.tech.slice(0, 5).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</p>
+    </a>`
     )
     .join('')}
-  </ul>
+  </div>
   <p class="more"><a href="${base}projects/">All ${projects.length} projects →</a></p>
 </section>
 
-<section>
-  <h2 class="section-title">Recent writing</h2>
+<section class="trenches">
+  <p class="kicker">From the trenches</p>
   <ul class="entries">${writing.slice(0, 4).map(writingRow).join('')}</ul>
   <p class="more"><a href="${base}writing/">All writing →</a></p>
 </section>
 
-<section>
-  <h2 class="section-title">Skills</h2>
-  <dl class="skills">${profile.skills.map((s) => `<div><dt>${esc(s.area)}</dt><dd>${s.items.map(esc).join(', ')}</dd></div>`).join('')}</dl>
-</section>
-
-<section>
-  <h2 class="section-title">Get in touch</h2>
-  <p>I'm always happy to talk about backend, platform and AI engineering. The quickest way to reach me is <a href="mailto:${esc(profile.contact.email)}">${esc(profile.contact.email)}</a>, or find me on <a href="${esc(profile.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<section class="cta" id="contact">
+  <h2 class="big">Building something with AI?<br><span class="g">Let's talk.</span></h2>
+  <a class="mail-pill" href="mailto:${esc(profile.contact.email)}">${esc(profile.contact.email)}</a>
+  <p class="socials">
+    <a href="${esc(profile.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="${esc(profile.contact.github)}" target="_blank" rel="noopener">GitHub</a>
+    <a href="${esc(profile.contact.blog)}" target="_blank" rel="noopener">Blog</a>
+  </p>
 </section>`,
 });
 
