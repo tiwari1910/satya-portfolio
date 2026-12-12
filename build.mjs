@@ -54,7 +54,7 @@ const nav = [
 
 // ---------- layout ----------
 function page({ path, title, description, body, wide }) {
-  const colCls = wide ? 'col wide' : 'col';
+  const colCls = 'col wide';
   const depth = path.split('/').filter(Boolean).length;
   const base = depth ? '../'.repeat(depth) : '';
   const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
@@ -93,7 +93,7 @@ function page({ path, title, description, body, wide }) {
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 ${jsonLd}
 </head>
-<body${wide ? ' class="home"' : ''}>
+<body class="${wide ? 'home' : 'inner-page'}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="${colCls} header-inner">
@@ -107,7 +107,7 @@ ${jsonLd}
   </div>
 </header>
 <main id="main" class="${colCls}">
-${body(base)}
+${wide ? body(base) : `<div class="inner">${body(base)}</div>`}
 </main>
 <footer class="site-footer">
   <div class="${colCls} footer-inner">
