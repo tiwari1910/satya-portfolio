@@ -409,3 +409,6 @@ body { min-height: 100vh; }
 @media (max-width: 860px) { .stage { height: 230px; } .avatar { max-width: none; } }
 /* Footer card spans exactly the same width as the page content above it. */
 .site-footer .col.wide.footer-inner { margin: 0 auto; width: calc(100% - 2 * var(--gutter)); max-width: calc(1160px - 2 * var(--gutter)); padding: 20px var(--pad); }
+
+/* Inner pages: cards span the full content width, same edges as header and footer */
+.inner { max-width: none; }
