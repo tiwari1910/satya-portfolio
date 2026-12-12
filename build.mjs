@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
+const BUILD = Date.now().toString(36);
 const root = new URL('.', import.meta.url).pathname;
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const readDir = (dir) => {
@@ -89,7 +90,7 @@ function page({ path, title, description, body, wide }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${base}styles.css">
+<link rel="stylesheet" href="${base}styles.css?v=${BUILD}">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 ${jsonLd}
 </head>
