@@ -361,3 +361,45 @@ body { min-height: 100vh; }
 .site-footer { padding: 0 24px 40px; }
 .site-footer .col.wide { max-width: 1112px; }
 @media (max-width: 640px) { .site-footer { padding: 0 16px 32px; } }
+
+/* ---------- Spacing pass: one gutter, one section rhythm, one card padding ---------- */
+:root { --gutter: 24px; --section: 112px; --pad: 28px; }
+.col, .col.wide { padding-left: var(--gutter); padding-right: var(--gutter); }
+.site-footer { padding: 0 0 40px; }
+.site-footer .col.wide { max-width: 1160px; }
+.site-footer .footer-inner { margin: 0 auto; width: calc(100% - 2 * var(--gutter)); max-width: calc(1160px - 2 * var(--gutter)); padding: 20px var(--pad); }
+.home section { margin-top: var(--section); }
+.home section.hero { margin-top: 0; }
+.card, .tab-panel, .inner .entry, .inner .timeline > li { padding: var(--pad); }
+.stats div { padding: 18px; }
+.hero h1 { margin-top: 16px; }
+
+@media (max-width: 860px) {
+  :root { --gutter: 20px; --section: 80px; --pad: 22px; }
+  .site-header { position: static; backdrop-filter: none; background: transparent; padding: 16px 0 8px; }
+  .header-inner { gap: 12px; }
+  .hero { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
+  .hero-text { order: 1; }
+  .hero h1 { margin-top: 8px; }
+  .hero-sub { margin: 0; }
+  .stage { order: 2; align-self: center; min-height: 0; height: 280px; padding: 0; overflow: visible; }
+  .stack { width: 180px; height: 180px; }
+  .hero-badge { order: 3; margin: 0; max-width: none; width: 100%; }
+  .areas { order: 4; display: flex; flex-wrap: wrap; gap: 8px; }
+  .areas a { display: inline-block; padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+  .meta { order: 5; gap: 12px 28px; }
+  .about { gap: 28px; }
+  .avatar { width: 100%; max-width: 360px; }
+  .inner-page main.col { padding-top: 24px; }
+  .inner .page-lede { margin-bottom: 28px; }
+  .inner .section-title, .inner .group-title, .inner .year { margin: 44px 0 14px; }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 16px; --pad: 18px; }
+  .stats { gap: 10px; }
+  .stats dd { font-size: 26px; }
+  .exp-grid, .work-grid { gap: 14px; }
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .tab-labels label { padding: 8px 14px; font-size: 14px; }
+  .mail-pill { padding: 16px 22px; max-width: 100%; overflow-wrap: anywhere; }
+}
